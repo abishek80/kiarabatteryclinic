@@ -69,7 +69,7 @@ class Productmodel extends CI_Model
     }
 
     //Save Product Form
-    public function saveProductData($productId, $token, $categoryId, $productName, $mrpPrice, $productPrice, $hsnNumber, $perValue, $cgstPercentage, $sgstPercentage, $shortDescription, $description, $product_img, $status)
+    public function saveProductData($productId, $token, $categoryId, $productName, $mrpPrice, $productPrice, $hsnNumber, $perValue, $cgstPercentage, $sgstPercentage, $shortDescription, $description, $product_img, $status, $sellingPrice = '')
     {
         $userId = $this->session->userdata('userid');
 
@@ -79,6 +79,7 @@ class Productmodel extends CI_Model
                 'product_name' => $productName,
                 'mrp_price' => $mrpPrice,
                 'product_price' => $productPrice,
+                'selling_price' => ($sellingPrice !== '' ? $sellingPrice : null),
                 'hsn_number' => $hsnNumber,
                 'per_value' => $perValue,
                 'cgst_percentage' => $cgstPercentage,
@@ -99,6 +100,7 @@ class Productmodel extends CI_Model
                 'product_name' => $productName,
                 'mrp_price' => $mrpPrice,
                 'product_price' => $productPrice,
+                'selling_price' => ($sellingPrice !== '' ? $sellingPrice : null),
                 'hsn_number' => $hsnNumber,
                 'per_value' => $perValue,
                 'cgst_percentage' => $cgstPercentage,

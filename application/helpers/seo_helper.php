@@ -61,7 +61,7 @@ if (!function_exists('get_seo_meta')) {
             'schema_type' => $schema_type,
             'robots' => $robots,
             'breadcrumbs' => $breadcrumbs,
-            'business_info' => $seo_config['seo']['business_info'],
+            'business_info' => seo_business_info($seo_config['seo']['business_info']),
             'aeo_questions' => isset($seo_config['seo']['aeo_questions']) ? $seo_config['seo']['aeo_questions'] : array()
         );
     }
@@ -311,5 +311,90 @@ if (!function_exists('render_schema_jsonld')) {
         }
 
         return $html;
+    }
+}
+
+/**
+ * Business contact details, read from the general_info table (Admin > Settings > General Information).
+ * Falls back to seo_config business_info if the table/field is empty.
+ *
+ * site_info('phone')      display number        site_info('phone_tel')  +91XXXXXXXXXX for tel: links
+ * site_info('phone_raw')  same, for JSON-LD     site_info('email'), ('address'), ('company_name')
+ * site_info('whatsapp_link'), ('map_link'), ('iframe_link'),
+ * site_info('facebook_link'|'instagram_link'|'youtube_link'|'twitter_link'|'linkedin_link')
+ * Output is HTML-escaped; pass $raw = TRUE for the unescaped value.
+ */
+if (!function_exists('site_info_all')) {
+    function site_info_all() {
+        static $info = null;
+        if ($info !== null) {
+            return $info;
+        }
+        $CI =& get_instance();
+        $CI->config->load('seo_config', TRUE);
+        $seo = $CI->config->item('seo_config');
+        $b = $seo['seo']['business_info'];
+
+        $row = array();
+        $q = $CI->db->query("SELECT * FROM general_info ORDER BY id ASC LIMIT 1");
+        if ($q && $q->num_rows() > 0) {
+            $row = (array) $q->row();
+        }
+        $pick = function ($key, $fallback = '') use ($row) {
+            return (isset($row[$key]) && trim((string) $row[$key]) !== '') ? trim((string) $row[$key]) : $fallback;
+        };
+
+        $phone = $pick('mobile_number', $pick('phone_number', $b['phone']));
+        $digits = preg_replace('/\D+/', '', $phone);
+        if (strlen($digits) === 10) {
+            $digits = '91' . $digits;
+        }
+
+        $info = array(
+            'company_name'   => $pick('company_name', $b['name']),
+            'phone'          => $phone,
+            'phone_tel'      => '+' . $digits,
+            'phone_raw'      => '+' . $digits,
+            'email'          => $pick('email', $b['email']),
+            'address'        => $pick('address'),
+            'map_link'       => $pick('map_link', $b['google_maps']),
+            'iframe_link'    => $pick('iframe_link'),
+            'whatsapp_link'  => $pick('whatsapp_link', isset($b['social']['whatsapp']) ? $b['social']['whatsapp'] : ''),
+            'instagram_link' => $pick('instagram_link', isset($b['social']['instagram']) ? $b['social']['instagram'] : ''),
+            'facebook_link'  => $pick('facebook_link'),
+            'youtube_link'   => $pick('youtube_link'),
+            'twitter_link'   => $pick('twitter_link'),
+            'linkedin_link'  => $pick('linkedin_link'),
+        );
+        return $info;
+    }
+}
+
+if (!function_exists('site_info')) {
+    function site_info($key, $raw = FALSE) {
+        $info = site_info_all();
+        $val = isset($info[$key]) ? $info[$key] : '';
+        return $raw ? $val : htmlspecialchars($val, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+/**
+ * seo_config business_info with contact fields overridden by the General Information settings.
+ */
+if (!function_exists('seo_business_info')) {
+    function seo_business_info($b) {
+        $i = site_info_all();
+        $b['phone'] = $i['phone'];
+        $b['phone_raw'] = $i['phone_raw'];
+        $b['email'] = $i['email'];
+        $b['google_maps'] = $i['map_link'];
+        $social = array();
+        foreach (array('whatsapp' => 'whatsapp_link', 'instagram' => 'instagram_link', 'facebook' => 'facebook_link', 'youtube' => 'youtube_link', 'twitter' => 'twitter_link', 'linkedin' => 'linkedin_link') as $name => $key) {
+            if ($i[$key] !== '') {
+                $social[$name] = $i[$key];
+            }
+        }
+        $b['social'] = $social;
+        return $b;
     }
 }

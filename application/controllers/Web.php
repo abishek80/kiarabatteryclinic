@@ -339,7 +339,7 @@ class Web extends CI_Controller {
         }
 
         if (!$this->webmodel->saveContactData($name, $email, $mobileNumber, $serviceName, $location, $subject, $message)) {
-            echo json_encode(array('isError' => TRUE, 'message' => 'Could not save your enquiry. Please call +91 90038 11107.'));
+            echo json_encode(array('isError' => TRUE, 'message' => 'Could not save your enquiry. Please call ' . site_info('phone', TRUE) . '.'));
             return;
         }
 

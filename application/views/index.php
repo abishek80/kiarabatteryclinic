@@ -9,7 +9,7 @@
     "provider": {
         "@type": "AutomotiveBusiness",
         "name": "Kiara Battery Clinic",
-        "telephone": "+919003811107",
+        "telephone": "<?php echo site_info('phone_raw'); ?>",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "36, 9th Street, Tatabad",
@@ -165,8 +165,8 @@
                             </div>
                         </div>
                         <div class="hero-cta-item-content">
-                            <p><a href="mailto:kiarabatteryclinic@gmail.com"><span>Email:</span> kiarabatteryclinic@gmail.com</a></p>
-                            <p><a href="tel:+91 90038 11107"><span>Phone / WhatsApp:</span> +91 90038 11107</a></p>
+                            <p><a href="mailto:<?php echo site_info('email'); ?>"><span>Email:</span> <?php echo site_info('email'); ?></a></p>
+                            <p><a href="tel:<?php echo site_info('phone_tel'); ?>"><span>Phone / WhatsApp:</span> <?php echo site_info('phone'); ?></a></p>
                         </div>
                     </div>
                     <div class="hero-cta-item wow fadeInUp" data-wow-delay="0.2s">
@@ -179,7 +179,7 @@
                             </div>
                         </div>
                         <div class="hero-cta-item-content">
-                            <p>36, 9th Street, Tatabad, Coimbatore - 641 012, Tamil Nadu<br>
+                            <p><?php echo site_info('address'); ?><br>
                         </div>
                     </div>
                 </div>
@@ -187,7 +187,7 @@
             <div class="col-lg-5 order-lg-2 order-1">
                 <div class="our-expert-box">
                     <h2 class="wow fadeInUp" data-wow-delay="0.4s">Need a battery or UPS service today? Call our expert technicians!</h2>
-                    <a href="tel:+91 90038 11107" class="btn-default btn-highlighted wow fadeInUp" data-wow-delay="0.4s">Call Now - We Come to You</a>
+                    <a href="tel:<?php echo site_info('phone_tel'); ?>" class="btn-default btn-highlighted wow fadeInUp" data-wow-delay="0.4s">Call Now - We Come to You</a>
                 </div>
             </div>
         </div>
@@ -266,7 +266,7 @@
                             </div>
                             <div class="contact-now-box-content">
                                 <span>Call Us Mon-Sat, 9AM - 10PM</span>
-                                <p><a href="tel:+91 90038 11107">+91 90038 11107</a></p>
+                                <p><a href="tel:<?php echo site_info('phone_tel'); ?>"><?php echo site_info('phone'); ?></a></p>
                             </div>
                         </div>
                     </div>

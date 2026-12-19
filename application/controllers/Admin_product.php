@@ -67,6 +67,7 @@ class Admin_product extends CI_Controller
             $data['productName'] = $row->product_name;
             $data['mrpPrice'] = $row->mrp_price;
             $data['productPrice'] = $row->product_price;
+            $data['sellingPrice'] = $row->selling_price;
             $data['hsnNumber'] = $row->hsn_number;
             $data['perValue'] = $row->per_value;
             $data['cgstPercentage'] = $row->cgst_percentage;
@@ -110,6 +111,7 @@ class Admin_product extends CI_Controller
             $data['productName'] = $row->product_name;
             $data['mrpPrice'] = $row->mrp_price;
             $data['productPrice'] = $row->product_price;
+            $data['sellingPrice'] = $row->selling_price;
             $data['hsnNumber'] = $row->hsn_number;
             $data['perValue'] = $row->per_value;
             $data['cgstPercentage'] = $row->cgst_percentage;
@@ -136,12 +138,13 @@ class Admin_product extends CI_Controller
         $productName = $this->input->post('product_name');
         $mrpPrice = $this->input->post('mrp_price');
         $productPrice = $this->input->post('product_price');
+        $sellingPrice = trim((string) $this->input->post('selling_price'));
         $hsnNumber = $this->input->post('hsn_number');
         $perValue = $this->input->post('per_value');
         $cgstPercentage = $this->input->post('cgst_percentage');
         $sgstPercentage = $this->input->post('sgst_percentage');
-        $shortDescription = $this->input->post('short_description');
-        $description = $this->input->post('description');
+        $shortDescription = trim((string) $this->input->post('short_description'));
+        $description = trim((string) $this->input->post('description'));
         $productPhoto = $this->input->post('product_img');
         $status = $this->input->post('status');
 
@@ -172,7 +175,7 @@ class Admin_product extends CI_Controller
             }
         }
         
-        $this->productmodel->saveProductData($productId, $token, $categoryId, $productName, $mrpPrice, $productPrice, $hsnNumber, $perValue, $cgstPercentage, $sgstPercentage, $shortDescription, $description, $product_img, $status);
+        $this->productmodel->saveProductData($productId, $token, $categoryId, $productName, $mrpPrice, $productPrice, $hsnNumber, $perValue, $cgstPercentage, $sgstPercentage, $shortDescription, $description, $product_img, $status, $sellingPrice);
         
         $data["isError"] = FALSE;
         if ($productId > 0) {

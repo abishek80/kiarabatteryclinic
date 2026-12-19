@@ -92,8 +92,8 @@
             </div>
 
             <div class="thank-you-actions wow fadeInUp" data-wow-delay="0.4s">
-                <a href="tel:+919003811107" class="btn-default">Call +91 90038 11107</a>
-                <a href="https://wa.link/w646lw" target="_blank" rel="noopener" class="btn-default btn-highlighted">WhatsApp Us</a>
+                <a href="tel:<?php echo site_info('phone_tel'); ?>" class="btn-default">Call <?php echo site_info('phone'); ?></a>
+                <a href="<?php echo site_info('whatsapp_link'); ?>" target="_blank" rel="noopener" class="btn-default btn-highlighted">WhatsApp Us</a>
                 <a href="<?php echo base_url(); ?>" class="btn-default btn-highlighted">Back to Home</a>
             </div>
         </div>

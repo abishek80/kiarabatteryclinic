@@ -37,45 +37,49 @@
                     <input name="product_img" id="product_img" type="file" class="form-control">
                     <input type="hidden" value="<?php echo $productImg; ?>" name="alter_product_img">
                 </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">MRP Price <span class="text-danger">*</span></label>
-                    <input name="mrp_price" id="mrp_price" type="text" class="form-control decimal" placeholder="Enter MRP Price" value="<?php echo $mrpPrice; ?>">
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">Product Price <span class="text-danger">*</span></label>
-                    <input name="product_price" id="product_price" type="text" class="form-control decimal" placeholder="Enter Product Price" value="<?php echo $productPrice; ?>">
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
+                <div class="col-lg-3 col-md-6 col-sm-6">
                     <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">HSN / SAC <span class="text-danger">*</span></label>
                     <input name="hsn_number" id="hsn_number" type="text" class="form-control number-only" placeholder="Enter HSN / SAC" value="<?php echo $hsnNumber; ?>">
                 </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
+                <div class="col-lg-3 col-md-6 col-sm-6">
                     <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">Per / Each <span class="text-danger">*</span></label>
                     <input name="per_value" id="per_value" type="text" class="form-control" placeholder="Enter Per / Each" value="<?php echo $perValue; ?>">
                 </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
+                <div class="col-lg-3 col-md-6 col-sm-6">
                     <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">CGST Percentage <span class="text-danger">*</span></label>
                     <input name="cgst_percentage" id="cgst_percentage" type="text" class="form-control number-only" placeholder="Enter CGST Percentage" value="<?php echo $cgstPercentage; ?>">
                 </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
+                <div class="col-lg-3 col-md-6 col-sm-6">
                     <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">SGST Percentage <span class="text-danger">*</span></label>
                     <input name="sgst_percentage" id="sgst_percentage" type="text" class="form-control number-only" placeholder="Enter SGST Percentage" value="<?php echo $sgstPercentage; ?>">
                 </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">MRP Price <span class="text-danger">*</span></label>
+                    <input name="mrp_price" id="mrp_price" type="text" class="form-control decimal" placeholder="Enter MRP Price" value="<?php echo $mrpPrice; ?>">
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">Selling Price (incl. GST) <span class="text-danger">*</span></label>
+                    <input name="selling_price" id="selling_price" type="text" class="form-control decimal" placeholder="Enter Selling Price" value="<?php echo isset($sellingPrice) ? $sellingPrice : ''; ?>">
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">Product Price </label>
+                    <input name="product_price" id="product_price" type="text" class="form-control decimal" placeholder="Auto calculated" value="<?php echo $productPrice; ?>" readonly tabindex="-1">
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
                     <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">Status</label>
                     <select name="status" id="status" class="form-select">
                         <option value="active" <?php if($status == 'active') { echo 'selected'; } ?>>Active</option>
                         <option value="inactive" <?php if($status == 'inactive') { echo 'selected'; } ?>>Inactive</option>
                     </select>
                 </div>
-                <div class="col-lg-8 col-md-12">
+                <!-- <div class="col-lg-8 col-md-12">
                     <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">Short Description <span class="text-danger">*</span></label>
                     <input name="short_description" id="short_description" type="text" class="form-control" placeholder="Enter Short Description" value="<?php echo $shortDescription; ?>">
                 </div>
                 <div class="col-lg-12">
                     <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">Description <span class="text-danger">*</span></label>
                     <textarea name="description" id="description" type="text" class="form-control" style="min-height: 150px;" placeholder="Enter Description"><?php echo $description; ?></textarea>
-                </div>
+                </div> -->
             </div>
         </form>
     </div>
@@ -83,6 +87,21 @@
 
 
 <script>
+    // Selling Price (GST inclusive, entered) -> Product Price (excl. GST, auto, saved).
+    // Selling Price is saved too (selling_price column).
+    function calcProductPrice() {
+        var selling = parseFloat($('#selling_price').val()) || 0;
+        var gst = (parseFloat($('#cgst_percentage').val()) || 0) + (parseFloat($('#sgst_percentage').val()) || 0);
+        var price = selling / (1 + gst / 100);
+        $('#product_price').val(selling > 0 ? price.toFixed(2) : '');
+    }
+    $(document).on('input change keyup', '#selling_price, #cgst_percentage, #sgst_percentage', calcProductPrice);
+    $(function () {
+        // Edit mode: rebuild the selling price from the saved product price + GST %
+        var price = parseFloat($('#product_price').val()) || 0;
+        var gst = (parseFloat($('#cgst_percentage').val()) || 0) + (parseFloat($('#sgst_percentage').val()) || 0);
+        if (price > 0 && !$('#selling_price').val()) { $('#selling_price').val((price * (1 + gst / 100)).toFixed(2)); }
+    });
     // Product Save Function
     $("#productForm").validate({
         rules: {
@@ -108,12 +127,6 @@
                 required: true
             },
             sgst_percentage: {
-                required: true
-            },
-            short_description: {
-                required: true
-            },
-            description: {
                 required: true
             }
         },
@@ -141,12 +154,6 @@
             },
             sgst_percentage: {
                 required: "Please Enter GST Percentage",
-            },
-            short_description: {
-                required: "Please Enter Short Description",
-            },
-            description: {
-                required: "Please Enter Description",
             }
         },
         submitHandler: function (form) {

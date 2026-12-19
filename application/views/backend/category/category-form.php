@@ -35,14 +35,14 @@
                         <option value="inactive" <?php if($status == 'inactive') { echo 'selected'; } ?>>Inactive</option>
                     </select>
                 </div>
-                <div class="col-12">
+                <!-- <div class="col-12">
                     <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">Short Description <span class="text-danger">*</span></label>
                     <input name="short_description" id="short_description" type="text" class="form-control" placeholder="Enter Short Description" value="<?php echo $shortDescription; ?>">
                 </div>
                 <div class="col-lg-12">
                     <label class="w-100 fw-13 fw-bold text-dark mb-2 fs-14px">Description <span class="text-danger">*</span></label>
                     <textarea name="description" id="description" type="text" class="form-control" style="min-height: 150px;" placeholder="Enter Description"><?php echo $description; ?></textarea>
-                </div>
+                </div> -->
             </div>
         </form>
     </div>
@@ -55,23 +55,11 @@
         rules: {
             category_name: {
                 required: true
-            },
-            short_description: {
-                required: true
-            },
-            description: {
-                required: true
             }
         },
         messages: {
             category_name: {
                 required: "Please Enter Category Name",
-            },
-            short_description: {
-                required: "Please Enter Short Description",
-            },
-            description: {
-                required: "Please Enter Description",
             }
         },
         submitHandler: function (form) {

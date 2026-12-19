@@ -47,6 +47,8 @@
     }
 
     function indian_number_format($number) {
+        // Amount columns are varchar; PHP 8 throws a TypeError on '' / "1,200" / null in number_format().
+        $number = (float) preg_replace('/[^0-9.\-]/', '', (string) $number);
         $number = number_format($number, 2, '.', ''); // ensure 2 decimals
         $parts = explode('.', $number);
         $integer = $parts[0];

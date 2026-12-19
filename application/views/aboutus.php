@@ -265,7 +265,7 @@
                             </div>
                             <div class="contact-now-box-content">
                                 <span>Call Us Mon-Sat, 9AM - 10PM</span>
-                                <p><a href="tel:+91 90038 11107">+91 90038 11107</a></p>
+                                <p><a href="tel:<?php echo site_info('phone_tel'); ?>"><?php echo site_info('phone'); ?></a></p>
                             </div>
                         </div>
                     </div>
@@ -399,7 +399,7 @@
     "provider": {
         "@type": "AutomotiveBusiness",
         "name": "Kiara Battery Clinic",
-        "telephone": "+919003811107",
+        "telephone": "<?php echo site_info('phone_raw'); ?>",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "36, 9th Street, Tatabad",

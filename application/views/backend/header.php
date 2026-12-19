@@ -112,14 +112,14 @@
                             <div data-i18n="Enquiry">Enquiry</div>
                         </a>
                         <ul class="menu-sub">
-                            <li class="menu-item <?php echo $menu_status == 'ProductEnquiry' ? 'active' : ''; ?>">
-                                <a href="<?php echo base_url(); ?>admin/enquiry/product-enquiry" class="menu-link">
-                                    <div data-i18n="Product Enquiry">Product Enquiry</div>
-                                </a>
-                            </li>
                             <li class="menu-item <?php echo $menu_status == 'ContactEnquiry' ? 'active' : ''; ?>">
                                 <a href="<?php echo base_url(); ?>admin/enquiry/contact-enquiry" class="menu-link">
                                     <div data-i18n="Contact Enquiry">Contact Enquiry</div>
+                                </a>
+                            </li>
+                            <li class="menu-item <?php echo $menu_status == 'ProductEnquiry' ? 'active' : ''; ?>">
+                                <a href="<?php echo base_url(); ?>admin/enquiry/product-enquiry" class="menu-link">
+                                    <div data-i18n="Product Enquiry">Product Enquiry</div>
                                 </a>
                             </li>
                         </ul>

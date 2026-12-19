@@ -33,7 +33,7 @@
                             </div>
                         </div>        
                         <div class="contact-info-content">
-                            <p class="ps-4 fs-6 fw-semibold text-black"><a href="mailto:kiarabatteryclinic@gmail.com">kiarabatteryclinic@gmail.com</a></p>
+                            <p class="ps-4 fs-6 fw-semibold text-black"><a href="mailto:<?php echo site_info('email'); ?>"><?php echo site_info('email'); ?></a></p>
                             <small class="ps-4 mt-3 d-block mb-0">We reply within 2 hours on weekdays</small>
                         </div>
                     </div>
@@ -51,8 +51,8 @@
                             </div>
                         </div>        
                         <div class="contact-info-content">
-                            <p class="ps-4 fs-6 fw-semibold text-black"><a href="tel:+91 90038 11107">+91 90038 11107</a></p>
-                            <p class="ps-4 fs-6 fw-semibold text-black"><a href="https://wa.link/w646lw" target="_blank" rel="noopener">WhatsApp: +91 90038 11107</a></p>
+                            <p class="ps-4 fs-6 fw-semibold text-black"><a href="tel:<?php echo site_info('phone_tel'); ?>"><?php echo site_info('phone'); ?></a></p>
+                            <p class="ps-4 fs-6 fw-semibold text-black"><a href="<?php echo site_info('whatsapp_link'); ?>" target="_blank" rel="noopener">WhatsApp: <?php echo site_info('phone'); ?></a></p>
                             <small class="ps-4 mt-3 d-block mb-0">Service hours: Monday to Saturday, 9AM to 10PM</small>
                         </div>
                     </div>
@@ -70,7 +70,7 @@
                             </div>
                         </div>        
                         <div class="contact-info-content">
-                            <p class="ps-4 fs-6 fw-semibold text-black"><a href="https://maps.app.goo.gl/ttQckMunQZZrcVq66" target="_blank" rel="noopener" class="text-dark">36, 9th Street, Tatabad, Coimbatore - 641 012, Tamil Nadu</a></p>
+                            <p class="ps-4 fs-6 fw-semibold text-black"><a href="<?php echo site_info('map_link'); ?>" target="_blank" rel="noopener" class="text-dark"><?php echo site_info('address'); ?></a></p>
                             <small class="ps-4 mt-3 d-block mb-0">Service Areas: Ooty · Kotagiri · Pollachi · Tiruppur</small>
                         </div>
                     </div>
@@ -144,15 +144,15 @@
             <div class="col-lg-5">
                 <div class="google-map-iframe">
                     <!-- Replace the src below with your actual Google Maps embed link for Kiara Battery Clinic, Coimbatore -->
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15665.17108440508!2d76.95057651842914!3d11.016646545277444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba85941c2c37c57%3A0x576f8c02f3adb39a!2sKiara%20battery!5e0!3m2!1sen!2sin!4v1779637571927!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Kiara Battery Clinic location map - Coimbatore Tamil Nadu"></iframe>
+                    <?php if (site_info('iframe_link') !== '') { ?><iframe src="<?php echo site_info('iframe_link'); ?>" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Kiara Battery Clinic location map - Coimbatore Tamil Nadu"></iframe><?php } ?>
                 </div>
 
                 <!-- Quick Contact CTA -->
                 <div class="mt-4 p-4 bg-section dark-section rounded-4 text-center">
                     <h3 style="color: #fff; margin-bottom: 10px;">Prefer to Call Directly?</h3>
                     <p style="color: #ccc; margin-bottom: 15px;">Our team answers calls Monday to Saturday, 9AM to 10PM.</p>
-                    <a href="tel:+91 90038 11107" class="btn-default btn-highlighted mb-2 d-block">Call: +91 90038 11107</a>
-                    <a href="https://wa.link/w646lw" class="btn-default d-block" target="_blank" rel="noopener">WhatsApp Us Now</a>
+                    <a href="tel:<?php echo site_info('phone_tel'); ?>" class="btn-default btn-highlighted mb-2 d-block">Call: <?php echo site_info('phone'); ?></a>
+                    <a href="<?php echo site_info('whatsapp_link'); ?>" class="btn-default d-block" target="_blank" rel="noopener">WhatsApp Us Now</a>
                 </div>
             </div>
         </div>

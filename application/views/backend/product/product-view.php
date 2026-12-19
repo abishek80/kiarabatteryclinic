@@ -33,6 +33,10 @@
                             <p class="mb-0 text-black amount-format"><?php echo $mrpPrice; ?></p>
                         </div>
                         <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label class="w-100 fw-13 fw-bold text-dark mb-1 fs-14px">Selling Price (incl. GST)</label>
+                            <p class="mb-0 text-black amount-format"><?php echo isset($sellingPrice) ? $sellingPrice : ''; ?></p>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
                             <label class="w-100 fw-13 fw-bold text-dark mb-1 fs-14px">Product Price</label>
                             <p class="mb-0 text-black amount-format"><?php echo $productPrice; ?></p>
                         </div>

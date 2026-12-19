@@ -96,7 +96,7 @@
                     "provider": {
                         "@type": "AutomotiveBusiness",
                         "name": "Kiara Battery Clinic",
-                        "telephone": "+919003811107",
+                        "telephone": "<?php echo site_info('phone_raw'); ?>",
                         "address": {
                             "@type": "PostalAddress",
                             "streetAddress": "36, 9th Street, Tatabad",

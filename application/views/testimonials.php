@@ -92,7 +92,7 @@
                     </div>
                     <div class="cta-box-body wow fadeInUp" data-wow-delay="0.4s">
                         <div class="cta-box-btn">
-                            <a href="tel:+91 90038 11107" class="btn-default btn-highlighted">Call Now: +91 90038 11107</a>
+                            <a href="tel:<?php echo site_info('phone_tel'); ?>" class="btn-default btn-highlighted">Call Now: <?php echo site_info('phone'); ?></a>
                         </div>
                         <span>or</span>
                         <div class="contact-now-box">

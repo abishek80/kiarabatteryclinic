@@ -103,8 +103,8 @@ class Admin_category extends CI_Controller
         $token = $this->input->post('token');
         $categoryDate = $this->input->post('category_date');
         $categoryName = $this->input->post('category_name');
-        $shortDescription = $this->input->post('short_description');
-        $description = $this->input->post('description');
+        $shortDescription = trim((string) $this->input->post('short_description'));
+        $description = trim((string) $this->input->post('description'));
         $categoryPhoto = $this->input->post('category_img');
         $status = $this->input->post('status');
 

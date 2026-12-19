@@ -91,17 +91,20 @@
                 <div class="col-md-9">
                     <div class="topbar-contact-info">
                         <ul>
-                            <li><a href="https://maps.app.goo.gl/ttQckMunQZZrcVq66" target="_blank" rel="noopener"><img src="<?php echo base_url(); ?>themes/images/icon-location.svg" width="16" height="16" alt="Kiara Battery Clinic Location - Coimbatore">Tatabad, Coimbatore - Tamil Nadu</a></li>
-                            <li><a href="tel:+91 90038 11107"><img src="<?php echo base_url(); ?>themes/images/icon-phone.svg" width="16" height="16" alt="Call Kiara Battery Clinic">+91 90038 11107</a></li>
+                            <li><a href="<?php echo site_info('map_link'); ?>" target="_blank" rel="noopener"><img src="<?php echo base_url(); ?>themes/images/icon-location.svg" width="16" height="16" alt="Kiara Battery Clinic Location - Coimbatore">Tatabad, Coimbatore - Tamil Nadu</a></li>
+                            <li><a href="tel:<?php echo site_info('phone_tel'); ?>"><img src="<?php echo base_url(); ?>themes/images/icon-phone.svg" width="16" height="16" alt="Call Kiara Battery Clinic"><?php echo site_info('phone'); ?></a></li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="topbar-social-links">
                         <ul>
-                            <li><a href="https://wa.link/w646lw" target="_blank" rel="noopener" aria-label="WhatsApp Kiara Battery Clinic"><i class="fa-brands fa-whatsapp"></i></a></li>
-                            <li><a href="https://www.instagram.com/kiara_battery_clinic/" target="_blank" rel="noopener" aria-label="Instagram Kiara Battery Clinic"><i class="fa-brands fa-instagram"></i></a></li>
-                            <!-- <li><a href="https://wa.link/w646lw" target="_blank" rel="noopener" aria-label="Facebook Kiara Battery Clinic"><i class="fa-brands fa-facebook-f"></i></a></li> -->
+                            <?php if (site_info('whatsapp_link') !== '') { ?><li><a href="<?php echo site_info('whatsapp_link'); ?>" target="_blank" rel="noopener" aria-label="WhatsApp Kiara Battery Clinic"><i class="fa-brands fa-whatsapp"></i></a></li><?php } ?>
+                            <?php if (site_info('instagram_link') !== '') { ?><li><a href="<?php echo site_info('instagram_link'); ?>" target="_blank" rel="noopener" aria-label="Instagram Kiara Battery Clinic"><i class="fa-brands fa-instagram"></i></a></li><?php } ?>
+                            <?php if (site_info('facebook_link') !== '') { ?><li><a href="<?php echo site_info('facebook_link'); ?>" target="_blank" rel="noopener" aria-label="Facebook Kiara Battery Clinic"><i class="fa-brands fa-facebook-f"></i></a></li><?php } ?>
+                            <?php if (site_info('youtube_link') !== '') { ?><li><a href="<?php echo site_info('youtube_link'); ?>" target="_blank" rel="noopener" aria-label="YouTube Kiara Battery Clinic"><i class="fa-brands fa-youtube"></i></a></li><?php } ?>
+                            <?php if (site_info('twitter_link') !== '') { ?><li><a href="<?php echo site_info('twitter_link'); ?>" target="_blank" rel="noopener" aria-label="X (Twitter) Kiara Battery Clinic"><i class="fa-brands fa-x-twitter"></i></a></li><?php } ?>
+                            <?php if (site_info('linkedin_link') !== '') { ?><li><a href="<?php echo site_info('linkedin_link'); ?>" target="_blank" rel="noopener" aria-label="LinkedIn Kiara Battery Clinic"><i class="fa-brands fa-linkedin-in"></i></a></li><?php } ?>
                         </ul>
                     </div>
                 </div>
@@ -161,7 +164,7 @@
                             </ul>
                         </div>
                         <div class="header-contact-btn">
-                            <a href="tel:+919003811107" class="header-contact-now"><img src="<?php echo base_url(); ?>themes/images/icon-phone.svg" alt="Kiara Battery Clinic Call">+91 90038 11107</a>
+                            <a href="tel:<?php echo site_info('phone_tel'); ?>" class="header-contact-now"><img src="<?php echo base_url(); ?>themes/images/icon-phone.svg" alt="Kiara Battery Clinic Call"><?php echo site_info('phone'); ?></a>
                             <a href="javascript:void(0);" data-bs-target="#exampleModalToggle" data-bs-toggle="modal" class="btn-default">enquiry now</a>
                         </div>
 					</div>
